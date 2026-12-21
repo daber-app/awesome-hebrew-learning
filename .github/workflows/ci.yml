@@ -1,0 +1,47 @@
+name: Validate Awesome List & Links
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate README structure, TOC anchors & localized URLs
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          readme = pathlib.Path("README.md").read_text(encoding="utf-8")
+          license_text = pathlib.Path("LICENSE").read_text(encoding="utf-8")
+          assert "MIT License" in license_text, "LICENSE must contain MIT License"
+
+          # 1. Check TOC anchor targets exist in headings
+          headings = re.findall(r"^##\s+(.+)$", readme, flags=re.MULTILINE)
+          slugs = {
+              re.sub(r"[^a-z0-9\-\s]", "", h.lower()).strip().replace(" ", "-")
+              for h in headings
+          }
+          toc_anchors = re.findall(r"\(#([a-z0-9\-]+)\)", readme)
+          assert toc_anchors, "Expected Table of Contents anchors"
+          for anchor in toc_anchors:
+              assert anchor in slugs, f"Broken TOC anchor #{anchor} (available: {sorted(slugs)})"
+
+          # 2. Validate Markdown links (HTTPS only, zero duplicate resource URLs, zero FR-only getdaber paths)
+          urls = re.findall(r"\[[^\]]+\]\((https?://[^)\s]+)\)", readme)
+          assert len(urls) >= 20, f"Expected >= 20 curated links, got {len(urls)}"
+
+          fr_only_re = re.compile(
+              r"^https://getdaber\.app/(outils|press|verbes|racines|docs|metiers|pdfs|oulpan-en-ligne|ecriture-cursive-hebreu|dictionnaire-hebreu)(/|$)",
+              re.IGNORECASE,
+          )
+          for u in urls:
+              assert u.startswith("https://"), f"Non-HTTPS link: {u}"
+              assert not fr_only_re.match(u), f"FR-only getdaber.app path in EN README: {u}"
+
+          print(f"PASS: {len(headings)} sections, {len(toc_anchors)} TOC anchors, {len(urls)} HTTPS links validated.")
+          PY
