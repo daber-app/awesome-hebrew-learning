@@ -29,7 +29,7 @@
 - [Forvo Hebrew](https://forvo.com/languages/he/) — Crowdsourced native speaker pronunciations for individual Hebrew words.
 
 ## Mobile Apps
-- [Daber](https://getdaber.app/go/gh) *(iOS, iPadOS, Apple Silicon Mac, Android · [web overview](https://getdaber.app/en/))* — Ad-free, 100% offline Modern Hebrew app with 6,311 voiced words (Ulpan Alef–Dalet), 973 three-letter root (*shorashim*) maps, 607 verb-preposition patterns, 99 grammar lessons, cursive tracing, 14 real Israeli document breakdowns, Hands-Free audio mode, and built-in Shabbat Rest. Interfaces in French, English, and Russian.
+- [Daber](https://getdaber.app/en/) *(iOS, iPadOS, Apple Silicon Mac, Android · [quick download](https://getdaber.app/go/gh))* — Ad-free, 100% offline Modern Hebrew app with 7,654 voiced words (Ulpan Alef–Dalet), 1,064 three-letter root (*shorashim*) maps, 1,262 conjugated verbs (607 with mandatory prepositions), 99 grammar lessons, cursive tracing, 14 real Israeli document breakdowns, Hands-Free audio mode, and built-in Shabbat Rest. Interfaces in French, English, and Russian.
 - [Anki](https://apps.ankiweb.net/) *(Desktop, iOS, Android)* — Open-source spaced-repetition flashcard system ideal for custom Ulpan vocabulary lists.
 - [Drops](https://languagedrops.com/) *(iOS, Android)* — Visual 5-minute daily vocabulary drills with illustrated cards.
 - [Pimsleur Hebrew](https://www.pimsleur.com/learn-hebrew/) *(iOS, Android)* — Audio-first spoken repetition course for building initial conversational reflexes.
@@ -52,7 +52,7 @@
 - [Sefaria](https://www.sefaria.org/) — Open library of classical Hebrew texts with parallel translations (helpful for seeing how ancient roots evolve into Modern Hebrew idioms).
 
 ## Anki Decks & Open Datasets
-- [Modern Hebrew Frequency 1000 (CC-BY-4.0)](https://github.com/samuelbinisti/modern-hebrew-frequency-1000) — Clean CSV/JSON open dataset of the top 1,000 Modern Israeli Hebrew words with full *niqqud*, unvoweled spelling, transliteration, English & French glosses, Ulpan level, and 3-letter roots (derived from [Daber](https://getdaber.app/go/gh)).
+- [Modern Hebrew Frequency 1000 (CC-BY-4.0)](https://github.com/daber-app/modern-hebrew-frequency-1000) — Clean CSV/JSON open dataset of the top 1,000 Modern Israeli Hebrew words with full *niqqud*, unvoweled spelling, transliteration, English & French glosses, Ulpan level, and 3-letter roots (derived from [Daber](https://getdaber.app/en/)).
 - **Daber AnkiWeb Shared Decks** *(FR + EN, RTL & Dark-Mode styled)*:
   - *Top 300 Israeli Slang & Spoken Expressions* (300 cards)
   - *Ulpan Alef — 500 Essential Words* (500 cards)
